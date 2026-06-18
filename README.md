@@ -4,25 +4,19 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/Tests-pytest-brightgreen?logo=pytest&logoColor=white)](tests/)
 
-OpenWeatherMap API kullanarak anlık hava durumu verilerini terminalde gösteren, modüler ve asenkron bir Python CLI uygulaması.
+A modular and asynchronous Python CLI application that retrieves real-time weather data using the OpenWeatherMap API.
 
 > Clean Architecture · SOLID · Type Hints · Pydantic · Async I/O
 
 ---
 
-## Önizleme
+## Preview
 
-Aşağıdaki görsel, uygulamanın terminal çıktısını temsil eder. Kendi ekran görüntünüzü eklemek için `assets/terminal-demo.png` dosyasını oluşturup bu bölümdeki yolu güncellemeniz yeterlidir.
+The following image represents the application's terminal output.
 
-<!-- Yer tutucu: terminal ekran görüntüsünü assets/terminal-demo.png olarak ekleyin -->
-![Weather Forecast CLI terminal çıktısı](./assets/terminal-demo.png)
+*Example command: `python main.py Istanbul`*
 
-*Örnek çıktı: `python main.py Istanbul`*
-
-<details>
-<summary>Metin tabanlı çıktı örneği</summary>
-
-```
+```text
 ╭──────────────────────── Istanbul, TR ────────────────────────╮
 │                                                              │
 │   Temperature       18.4 °C                                  │
@@ -35,160 +29,97 @@ Aşağıdaki görsel, uygulamanın terminal çıktısını temsil eder. Kendi ek
 │   Visibility        10.0 km                                  │
 │                                                              │
 ╰────────────────────── Clear Sky ─────────────────────────────╯
-```
 
-</details>
+Features
+Modular Architecture — Decoupled config, models, api_service, and main layers.
 
----
+Asynchronous I/O — Non-blocking HTTP requests using aiohttp.
 
-## Özellikler
+Type Safety — API response validation using Pydantic models.
 
-- **Modüler mimari** — `config`, `models`, `api_service` ve `main` katmanları birbirinden ayrılmıştır
-- **Asenkron I/O** — `aiohttp` ile bloklamayan HTTP istekleri
-- **Tip güvenliği** — Pydantic modelleri ile API yanıtlarının doğrulanması
-- **Renkli terminal arayüzü** — `rich` kütüphanesi ile okunabilir panel çıktısı
-- **Kapsamlı hata yönetimi** — Yanlış şehir, geçersiz API anahtarı, rate limit ve ağ hataları için anlaşılır mesajlar
-- **Güvenli yapılandırma** — API anahtarı `.env` dosyası üzerinden yüklenir; repoya commit edilmez
-- **Birim testleri** — `pytest` ile mock HTTP yanıtları kullanan 19 offline test
+Rich Terminal Interface — Readable panel-based output using the rich library.
 
-### Proje Yapısı
+Comprehensive Error Handling — Intuitive messages for invalid cities, API keys, rate limits, and network errors.
 
-```
+Secure Configuration — API keys are loaded via .env and excluded from version control.
+
+Unit Testing — 19 offline tests using pytest with HTTP mocking.
+
+Project Structure
+
 weather-cli-app/
-├── main.py              # CLI giriş noktası (Click + Rich)
-├── api_service.py       # Asenkron OpenWeatherMap istemcisi
-├── models.py            # Pydantic veri modelleri
-├── config.py            # Ayar yönetimi ve .env yükleyici
+├── main.py              # CLI entry point (Click + Rich)
+├── api_service.py       # Async OpenWeatherMap client
+├── models.py            # Pydantic data models
+├── config.py            # Configuration and .env loader
 ├── tests/
 │   ├── conftest.py
 │   ├── test_models.py
 │   └── test_api_service.py
-├── assets/
-│   └── terminal-demo.png   # Terminal ekran görüntüsü (ekleyin)
 ├── requirements.txt
 ├── .env.example
 └── README.md
-```
 
----
+Installation
+Prerequisites
+Python 3.11+
 
-## Kurulum
+OpenWeatherMap API key (Free plan is sufficient).
 
-### Gereksinimler
-
-- Python 3.11+
-- [OpenWeatherMap](https://openweathermap.org/api) API anahtarı (ücretsiz plan mevcuttur)
-
-### Adımlar
-
-**1. Repoyu klonlayın**
-
-```bash
-git clone https://github.com/kullanici-adi/weather-cli-app.git
+Steps
+1. Clone the repository
+git clone [https://github.com/your-username/weather-cli-app.git](https://github.com/your-username/weather-cli-app.git)
 cd weather-cli-app
-```
 
-**2. Sanal ortam oluşturun ve etkinleştirin**
-
-```bash
-python -m venv .venv
-
+2. Create and activate a virtual environment
 # Windows
+python -m venv .venv
 .venv\Scripts\activate
 
 # macOS / Linux
+python3 -m venv .venv
 source .venv/bin/activate
-```
 
-**3. Bağımlılıkları yükleyin**
-
-```bash
+3. Install dependencies
 pip install -r requirements.txt
-```
 
-**4. Ortam değişkenlerini yapılandırın**
-
-```bash
+4. Configure environment variables
 # Windows
 copy .env.example .env
 
 # macOS / Linux
 cp .env.example .env
-```
 
-`.env` dosyasını düzenleyin:
+Edit the .env file with your API key:
+OPENWEATHER_API_KEY=your_api_key_here
 
-```env
-OPENWEATHER_API_KEY=buraya_api_anahtarinizi_yazin
-```
-
-| Değişken | Zorunlu | Varsayılan | Açıklama |
-|----------|:-------:|------------|----------|
-| `OPENWEATHER_API_KEY` | ✓ | — | OpenWeatherMap API anahtarı |
-| `OPENWEATHER_BASE_URL` | | `https://api.openweathermap.org/data/2.5/weather` | API uç noktası |
-| `REQUEST_TIMEOUT` | | `10.0` | HTTP zaman aşımı (saniye) |
-
----
-
-## Kullanım
-
-Şehir adı ile hava durumunu sorgulayın:
-
-```bash
+Usage
+Query the weather for a specific city:
 python main.py Istanbul
-```
 
-Şehir belirtmeden çalıştırırsanız uygulama interaktif olarak sorar:
-
-```bash
+Run without arguments for an interactive prompt:
 python main.py
-```
 
-Yardım ve sürüm bilgisi:
-
-```bash
+Help and version info:
 python main.py --help
 python main.py --version
-```
 
----
-
-## Test
-
-Tüm testler mock HTTP yanıtları kullanır; canlı API anahtarı **gerekmez**.
-
-```bash
+Testing
+Tests utilize HTTP mocks; no live API key is required.
 pytest
-```
 
-Ayrıntılı çıktı için:
-
-```bash
+For verbose output:
 pytest -v
-```
 
-### Test kapsamı
+Technologies
+Library Purpose 
+Click CLI framework
+aiohttp Async HTTP client 
+Pydantic Data validation
+Rich Terminal formatting
+python-dotenv 
+Environment variable management
+pytestUnit testing
 
-| Modül | Kontrol edilen senaryolar |
-|-------|---------------------------|
-| `models.py` | API payload doğrulama, domain model dönüşümü, sınır değer kontrolleri |
-| `api_service.py` | Başarılı istek, HTTP 404/401/429/5xx, ağ hatası, bozuk JSON |
-
----
-
-## Teknolojiler
-
-| Kütüphane | Kullanım |
-|-----------|----------|
-| [Click](https://click.palletsprojects.com/) | CLI framework |
-| [aiohttp](https://docs.aiohttp.org/) | Asenkron HTTP istemcisi |
-| [Pydantic](https://docs.pydantic.dev/) | Veri doğrulama |
-| [Rich](https://rich.readthedocs.io/) | Terminal biçimlendirme |
-| [python-dotenv](https://github.com/theskumar/python-dotenv) | Ortam değişkeni yönetimi |
-| [pytest](https://docs.pytest.org/) | Birim testleri |
-
----
-
-## Lisans
-
-Bu proje [MIT](LICENSE) lisansı altında lisanslanmıştır.
+License
+This project is licensed under the MIT License.
